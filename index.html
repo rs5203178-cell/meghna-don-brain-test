@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Meghna Don Brain Test</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+    text-align: center;
+    padding: 20px;
+}
+.box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 750px;
+    margin: auto;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #ff416c;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+}
+button:hover {
+    background: #e5395f;
+}
+.question {
+    font-weight: bold;
+    margin-top: 20px;
+}
+.options {
+    text-align: left;
+    margin-top: 10px;
+}
+.options label {
+    display: block;
+    margin: 6px 0;
+}
+.certificate {
+    border: 4px dashed #ff416c;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="start">
+    <h1>Welcome Meghna Don 😈</h1>
+    <h2>Lets test your brain 🧠</h2>
+    <button onclick="startQuiz()">Kick maaro 😂</button>
+</div>
+
+<div class="box" id="quiz" style="display:none;">
+    <div id="questions"></div>
+    <button onclick="showResult()">Result</button>
+</div>
+
+<div class="box" id="result" style="display:none;">
+    <div class="certificate">
+        <h1>🧠 Brain Test Certificate 🧠</h1>
+        <h2 id="certName"></h2>
+        <h3 id="certScore"></h3>
+        <h2 id="certTitle"></h2>
+        <p>Aapko dimag ki zaroorat hai 🤯😂</p>
+    </div>
+</div>
+
+<script>
+const quizData = [
+{
+q: "1. Meghna Don subah uthte hi sabse pehle kya karti hai?",
+options: ["Exercise", "Good thoughts", "Phone check", "Wapas so jana"],
+answer: 2
+},
+{
+q: "2. Meghna Don ka favourite dialogue?",
+options: ["Main aa rahi hoon", "Kal pakka", "Abhi dekhti hoon", "Sab upar ke"],
+answer: 3
+},
+{
+q: "3. Meghna Don ka phone battery 1% ho to?",
+options: ["Call kare", "Charge dhoonde", "Panic", "Reels continue"],
+answer: 3
+},
+{
+q: "4. Free ka khana mile to Meghna Don kya karegi?",
+options: ["Diet yaad", "Mana kare", "Seedha attack", "Photo le"],
+answer: 2
+},
+{
+q: "5. Exam se ek din pehle Meghna Don ka confidence?",
+options: ["Full prepared", "Thoda nervous", "Bhagwan bharose", "Result pe rona"],
+answer: 2
+},
+{
+q: "6. Meghna Don bestie ka message dekhegi par reply?",
+options: ["Turant", "5 min me", "1 ghante baad", "Mood aane par"],
+answer: 3
+},
+{
+q: "7. Phone gir jaye to Meghna Don kya check karegi?",
+options: ["Screen", "Heart beat", "Cover", "Camera"],
+answer: 0
+},
+{
+q: "8. Meghna Don diet kab start karegi?",
+options: ["Aaj", "Kal", "Monday", "Kabhi nahi"],
+answer: 3
+},
+{
+q: "9. Meghna Don ka dimag zyada kab chalta hai?",
+options: ["Padhai me", "Planning me", "Gossip me", "Sone me"],
+answer: 2
+},
+{
+q: "10. Ye quiz Meghna Don ke liye kaisa hai?",
+options: ["Bakwas", "Timepass", "Funny", "Sach dikha diya"],
+answer: 3
+}
+];
+
+function startQuiz() {
+document.getElementById("start").style.display = "none";
+document.getElementById("quiz").style.display = "block";
+
+let html = "";
+quizData.forEach((item, index) => {
+html += `<div class="question">${item.q}</div><div class="options">`;
+item.options.forEach((opt, i) => {
+html += `
+<label>
+<input type="radio" name="q${index}" value="${i}"
+onclick="checkAnswer(${index}, ${i})"> ${opt}
+</label>`;
+});
+html += "</div>";
+});
+document.getElementById("questions").innerHTML = html;
+}
+
+function checkAnswer(qIndex, selected) {
+if (selected !== quizData[qIndex].answer) {
+alert("😂 Oops Meghna Don! Dimag thoda vacation pe hai!");
+}
+}
+
+function showResult() {
+let score = 0;
+quizData.forEach((item, index) => {
+const selected = document.querySelector(`input[name="q${index}"]:checked`);
+if (selected && parseInt(selected.value) === item.answer) {
+score++;
+}
+});
+
+document.getElementById("quiz").style.display = "none";
+document.getElementById("result").style.display = "block";
+
+document.getElementById("certName").innerText = "Awarded to: Meghna Don 😎";
+document.getElementById("certScore").innerText =
+`Score: ${score} / ${quizData.length}`;
+
+let title = "";
+if (score <= 3) title = "🥴 Dimag Sleep Mode Champion";
+else if (score <= 6) title = "😜 Overthinking Specialist";
+else title = "🧠 Accidentally Intelligent";
+
+document.getElementById("certTitle").innerText = title;
+}
+</script>
+
+</body>
+</html>
